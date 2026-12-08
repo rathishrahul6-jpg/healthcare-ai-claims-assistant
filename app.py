@@ -19,18 +19,24 @@ st.set_page_config(
 st.title("🏥 Healthcare AI Claims Assistant")
 st.write("AI-powered healthcare claims processing and policy assistance.")
 
-# Load API key
 import os
+
 api_key = os.getenv("GEMINI_API_KEY")
+
+try:
+    if "GEMINI_API_KEY" in st.secrets:
+        api_key = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    pass
 
 if not api_key:
     st.error("Gemini API key is not configured.")
     st.stop()
 
+
 client = genai.Client(api_key=api_key)
 
-# Load policy and embedding model
-@st.cache_resource
+
 def load_resources():
     with open("healthcare_policy.txt", "r") as file:
         policy_text = file.read()
@@ -46,7 +52,7 @@ def load_resources():
 
 model, chunks, embeddings = load_resources()
 
-# Load claims data
+
 data = {
     "claim_id": ["CLM1001", "CLM1002", "CLM1003", "CLM1004", "CLM1001"],
     "patient_name": ["John", "David", "Sarah", "Michael", "John"],
@@ -61,7 +67,7 @@ results = process_claims(cleaned_df)
 
 approved, denied, review, approved_total, denied_total = results
 
-# Dashboard
+
 st.header("Claims Overview")
 
 col1, col2, col3 = st.columns(3)
@@ -77,7 +83,6 @@ col5.metric("Denied Amount", f"₹{denied_total:,.0f}")
 st.subheader("Claims Records")
 st.dataframe(cleaned_df, use_container_width=True)
 
-# RAG function
 def ask_healthcare_assistant(question):
 
     question_embedding = model.encode([question])
@@ -109,7 +114,7 @@ def ask_healthcare_assistant(question):
 
     return response.text
 
-# Chatbot
+
 st.header("Healthcare Policy Assistant")
 
 question = st.text_input("Ask a healthcare policy question")
