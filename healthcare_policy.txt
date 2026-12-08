@@ -1,0 +1,35 @@
+
+HEALTHCARE CLAIMS PROCESSING POLICY
+
+1. CLAIM DOCUMENTATION
+
+Every healthcare claim must include the required supporting
+documents. These may include an itemized bill, medical report,
+and proof of service.
+
+If required documents are missing, the claim may be placed
+under review until the documents are received.
+
+2. CLAIM AMOUNT VALIDATION
+
+The claim amount must be greater than zero.
+
+Claims with zero or negative amounts must be flagged for
+manual review.
+
+3. CLAIM APPROVAL
+
+A claim may be approved when the required documentation
+is available, the claim amount is valid, and the service
+meets the applicable coverage requirements.
+
+4. CLAIM DENIAL
+
+A claim may be denied when it does not meet applicable
+coverage requirements or when required conditions are
+not satisfied.
+
+5. MANUAL REVIEW
+
+Claims with missing information, invalid amounts, or
+unclear documentation must be sent for manual review.
