@@ -173,17 +173,17 @@ if uploaded_files and st.button("Verify Documents with AI"):
         Recommendation: Manual review if required information is missing.
         """
 
+    
         try:
             response = client.models.generate_content(
                 model="gemini-3.5-flash-lite",
                 contents=prompt
             )
 
-st.subheader("AI Document Verification")
+            st.subheader("AI Document Verification")
+            st.write(response.text)
 
-st.write(response.text)
-
-report = f"""
+            report = f"""
 HEALTHCARE CLAIM DOCUMENT VERIFICATION REPORT
 
 AI Verification Results:
@@ -195,12 +195,12 @@ It does not represent an actual insurance approval or denial.
 Manual review is recommended before making decisions.
 """
 
-st.download_button(
-    label="Download Verification Report",
-    data=report,
-    file_name="healthcare_verification_report.txt",
-    mime="text/plain"
-)
+            st.download_button(
+                label="Download Verification Report",
+                data=report,
+                file_name="healthcare_verification_report.txt",
+                mime="text/plain"
+            )
 
         except Exception as e:
             st.error(f"Document verification failed: {e}")
