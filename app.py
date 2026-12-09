@@ -195,6 +195,7 @@ It does not represent an actual insurance approval or denial.
 Manual review is recommended before making decisions.
 """
 
+
             st.download_button(
                 label="Download Verification Report",
                 data=report,
@@ -204,6 +205,7 @@ Manual review is recommended before making decisions.
 
         except Exception as e:
             st.error(f"Document verification failed: {e}")
+
 
 
 def ask_healthcare_assistant(question):
