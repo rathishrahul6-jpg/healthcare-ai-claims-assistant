@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
+from pypdf import PdfReader
 
 from google import genai
 from sklearn.metrics.pairwise import cosine_similarity
@@ -82,6 +83,56 @@ col5.metric("Denied Amount", f"₹{denied_total:,.0f}")
 
 st.subheader("Claims Records")
 st.dataframe(cleaned_df, use_container_width=True)
+
+
+
+st.header("📄 Healthcare Claim Document Upload")
+
+st.write(
+    "Upload supporting healthcare claim documents "
+    "for document extraction and verification."
+)
+
+uploaded_files = st.file_uploader(
+    "Upload claim documents (PDF only)",
+    type=["pdf"],
+    accept_multiple_files=True
+)
+
+if uploaded_files:
+
+    st.subheader("Uploaded Document Results")
+
+    for uploaded_file in uploaded_files:
+
+        try:
+            pdf_reader = PdfReader(uploaded_file)
+
+            extracted_text = ""
+
+            for page in pdf_reader.pages:
+                extracted_text += page.extract_text() or ""
+
+            st.write("Document:", uploaded_file.name)
+
+            if extracted_text.strip():
+
+                st.success("Document text extracted successfully.")
+
+                with st.expander("View extracted text"):
+                    st.text(extracted_text)
+
+            else:
+                st.warning(
+                    "No readable text found. "
+                    "This PDF may be scanned or image-based."
+                )
+
+        except Exception as e:
+            st.error(
+                f"Could not read {uploaded_file.name}: {e}"
+            )
+
 
 def ask_healthcare_assistant(question):
 
