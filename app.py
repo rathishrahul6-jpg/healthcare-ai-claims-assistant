@@ -132,6 +132,60 @@ if uploaded_files:
             st.error(
                 f"Could not read {uploaded_file.name}: {e}"
             )
+  
+# AI-Powered Document Verification
+
+if uploaded_files and st.button("Verify Documents with AI"):
+
+    all_document_text = ""
+
+    for uploaded_file in uploaded_files:
+        pdf_reader = PdfReader(uploaded_file)
+
+        for page in pdf_reader.pages:
+            all_document_text += page.extract_text() or ""
+
+    if not all_document_text.strip():
+        st.warning("No readable text found in the uploaded PDFs.")
+
+    else:
+        prompt = f"""
+        You are a healthcare claims document assistant.
+
+        The healthcare policy mentions these document examples:
+        1. Itemized Bill
+        2. Medical Report
+        3. Proof of Service
+
+        Review the uploaded document text.
+
+        Identify which of these document types are present.
+        Identify which of these document types are not found.
+
+        Do not assume a document exists unless the text supports it.
+        Do not make claim approval or denial decisions.
+
+        Uploaded document text:
+        {all_document_text}
+
+        Give your answer in this format:
+
+        Documents identified:
+        Missing document types:
+        Recommendation: Manual review if required information is missing.
+        """
+
+        try:
+            response = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=prompt
+            )
+
+            st.subheader("AI Document Verification")
+            st.write(response.text)
+
+        except Exception as e:
+            st.error(f"Document verification failed: {e}")
 
 
 def ask_healthcare_assistant(question):
