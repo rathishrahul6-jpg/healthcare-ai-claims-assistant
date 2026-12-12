@@ -54,6 +54,7 @@ It also allows users to upload PDF supporting documents, identify document types
 ## Project Structure
 
 ```text
+
 healthcare-ai-claims-assistant/
 │
 ├── app.py
@@ -66,7 +67,9 @@ healthcare-ai-claims-assistant/
 ├── healthcare_policy.txt
 ├── test_claims.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── ARCHITECTURE.md
+
 ```
 
 ## Installation and Setup
