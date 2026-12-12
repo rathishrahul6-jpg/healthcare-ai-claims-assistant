@@ -74,8 +74,7 @@ healthcare-ai-claims-assistant/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/healthcare-ai-claims-assistant.git
-cd healthcare-ai-claims-assistant
+git clone https://github.com/rathishrahul6-jpg/healthcare-ai-claims-assistant.git
 ```
 
 ### 2. Install dependencies
