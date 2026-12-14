@@ -106,12 +106,31 @@ streamlit run app.py
 
 ## Testing
 
+
+## Testing
+
 The project includes automated tests for healthcare claims data cleaning and processing.
 
-Run:
+Test scenarios include:
+- Duplicate record removal.
+- Approved and denied claim classification.
+- Missing claim amount detection.
+- Negative claim amount detection.
+- Zero claim amount handling.
+- Missing claim status handling.
+- Approved and denied claim totals.
+
+Run the tests:
 
 ```bash
 python test_claims.py
+```
+
+Expected output:
+
+```text
+All healthcare claims tests passed!
+All additional validation tests passed!
 ```
 
 ## Known Limitations
