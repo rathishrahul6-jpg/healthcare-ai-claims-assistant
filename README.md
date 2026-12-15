@@ -104,8 +104,6 @@ Never commit API keys or secrets to GitHub.
 streamlit run app.py
 ```
 
-## Testing
-
 
 ## Testing
 
